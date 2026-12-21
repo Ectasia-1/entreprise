@@ -1,481 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ectasia RP | Registre des entreprises</title>
-
+<title>Ectasia — Entreprises</title>
 <style>
-:root {
-    --bg: #080e1b;
-    --panel: #101a2d;
-    --blue: #1762b8;
-    --blue2: #0c2d58;
-    --gold: #c5a45a;
-    --white: #f5f7fb;
-    --text: #c4cede;
-    --green: #32e878;
-    --red: #ff4545;
-    --border: #263957;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-}
-
-.container {
-    max-width: 1250px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.intro {
-    background: linear-gradient(135deg, #10264b, #0b1425);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 35px;
-}
-
-.intro-header {
-    padding: 35px;
-    border-bottom: 2px solid var(--gold);
-}
-
-.brand {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.intro h1 {
-    font-size: 32px;
-    letter-spacing: 1px;
-}
-
-.subtitle {
-    color: #aab8ce;
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.intro-content {
-    padding: 35px;
-}
-
-.section-title {
-    color: var(--gold);
-    letter-spacing: 2px;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.description {
-    line-height: 1.8;
-    color: var(--text);
-    font-size: 15px;
-}
-
-.info {
-    background: #0a1323;
-    border-left: 3px solid var(--gold);
-    padding: 20px;
-    margin-top: 25px;
-}
-
-.info h3 {
-    margin-bottom: 10px;
-}
-
-.info p {
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.intro-footer {
-    border-top: 1px solid var(--border);
-    padding: 20px;
-    text-align: center;
-    font-size: 11px;
-    color: #71819a;
-    letter-spacing: 1px;
-}
-
-.registry {
-    background: linear-gradient(180deg, #0b1c35, #080e1b);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 35px;
-}
-
-.registry-title {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 8px #000;
-}
-
-.registry-subtitle {
-    text-align: center;
-    color: #9eafc9;
-    font-size: 13px;
-    margin-bottom: 30px;
-}
-
-.search {
-    display: block;
-    width: 100%;
-    max-width: 500px;
-    margin: 0 auto 30px;
-    padding: 15px 18px;
-    background: #0b1c35;
-    border: 1px solid #2862a2;
-    border-radius: 7px;
-    color: white;
-    font-size: 15px;
-    outline: none;
-}
-
-.search:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 10px #c5a45a33;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.card {
-    background: linear-gradient(135deg, #1762b8, #0c1e39 85%);
-    border: 1px solid #24528a;
-    border-radius: 8px;
-    padding: 35px 20px;
-    text-align: center;
-    min-height: 160px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    transition: 0.25s;
-    box-shadow: 0 5px 15px #0003;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
-    box-shadow: 0 8px 25px #1762b833;
-}
-
-.card h2 {
-    font-size: 22px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 5px #000;
-}
-
-.category {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #d3deee;
-    margin-bottom: 15px;
-}
-
-.status {
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.available {
-    color: var(--green);
-}
-
-.taken {
-    color: var(--red);
-}
-
-.online {
-    color: #55bfff;
-}
-
-.no-result {
-    display: none;
-    text-align: center;
-    color: #9eafc9;
-    padding: 30px;
-}
-
-.footer {
-    text-align: center;
-    color: #65758d;
-    font-size: 11px;
-    letter-spacing: 2px;
-    padding: 30px 10px;
-}
-
-@media (max-width: 900px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        margin: 20px auto;
-    }
-
-    .intro-header, .intro-content, .registry {
-        padding: 25px;
-    }
-
-    .intro h1 {
-        font-size: 24px;
-    }
-
-    .registry-title {
-        font-size: 24px;
-    }
-}
+:root{--red:#0757b8;--red2:#1684ff;--dark:#06101e;--panel:#0b1c33;--text:#f0f6ff;--muted:#aebfd8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 20%,rgba(18,92,205,.48),transparent 55%),linear-gradient(135deg,#071d3b,#050b16 70%);min-height:100vh}
+header{height:76px;background:linear-gradient(90deg,#07346f,#0757b8 55%,#06254f);display:flex;align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid #328dff;position:sticky;top:0;z-index:5;box-shadow:0 8px 24px #0006}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}.brand span{color:#b9d9ff}
+.status{font-size:11px;color:#dcecff;border-left:1px solid #ffffff55;padding-left:14px;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center;white-space:nowrap;overflow-x:auto}
+nav a{font-size:13px;font-weight:bold;color:#f8e9ed;text-decoration:none;text-transform:uppercase}
+nav a.active,nav a:hover{color:white;text-decoration:underline;text-decoration-color:#ff8c9f;text-underline-offset:6px}
+main{max-width:1260px;margin:0 auto;padding:34px 28px 60px}
+h1{text-align:center;font-size:30px;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 12px}
+.rule{width:340px;max-width:80%;height:3px;background:linear-gradient(90deg,transparent,#398dff,transparent);margin:0 auto 22px}
+.search{display:block;width:min(480px,100%);margin:0 auto 30px;background:#0b2342;border:1px solid #1b5ca3;border-radius:8px;color:white;padding:13px 16px;font-size:14px;outline:none}
+.search:focus{border-color:#80baff;box-shadow:0 0 0 3px #1684ff2b}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;overflow:hidden;border:1px solid #174e91;border-radius:7px;min-height:190px;background:linear-gradient(135deg,#174e91,#07162a);box-shadow:0 9px 20px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06101e22 5%,#06101eaa 75%,#06101eee);opacity:1;z-index:1}.card .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.card>div{position:relative;z-index:2}
+.card:hover{transform:translateY(-4px);border-color:#72b6ff;box-shadow:0 14px 28px #000a}
+.card h2{position:relative;margin:0;font-size:clamp(17px,2vw,25px);font-weight:900;letter-spacing:1px;text-transform:uppercase;text-shadow:0 3px 8px #000;line-height:1.2}
+.card small{display:block;position:relative;margin-top:10px;color:#d4e8ff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.card .mark{position:absolute;right:13px;bottom:8px;font-size:28px;font-weight:900;color:#fff9;transform:skew(-12deg)}
+.status-tag{display:block;position:relative;margin-top:14px;font-size:12px;font-weight:900;letter-spacing:1px;color:#39e879;text-shadow:0 0 8px #19b94c55;text-transform:uppercase}.status-tag.taken{color:#ff4058;text-shadow:0 0 8px #ff183855}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+footer{text-align:center;color:#829ab8;font-size:11px;padding:22px;border-top:1px solid #ffffff12}
+@media(max-width:850px){header{height:auto;min-height:70px;flex-wrap:wrap;padding:16px}nav{width:100%;margin:0;gap:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:26px 15px}.grid{grid-template-columns:1fr;gap:15px}.card{min-height:135px}.brand{font-size:22px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <!-- PRESENTATION OFFICIELLE -->
-
-    <section class="intro">
-        <div class="intro-header">
-            <div class="brand">ECTASIA ROLEPLAY</div>
-            <h1>REGISTRE DES ENTREPRISES</h1>
-            <p class="subtitle">
-                Direction de l'Économie & du Développement
-            </p>
-        </div>
-
-        <div class="intro-content">
-            <div class="section-title">INFORMATION OFFICIELLE</div>
-
-            <p class="description">
-                Le Gouvernement d'Ectasia met à disposition des citoyens
-                le registre officiel des entreprises présentes sur le
-                territoire. Cette plateforme permet de consulter les
-                établissements, leur statut actuel ainsi que les
-                opportunités de reprise.
-            </p>
-
-            <div class="info">
-                <h3>Reprise et développement économique</h3>
-                <p>
-                    Les citoyens souhaitant investir, reprendre une
-                    entreprise ou développer une activité sont invités
-                    à consulter le registre afin de prendre connaissance
-                    des opportunités disponibles.
-                </p>
-            </div>
-        </div>
-
-        <div class="intro-footer">
-            GOUVERNEMENT D'ECTASIA RP — SERVICE ÉCONOMIQUE
-        </div>
-    </section>
-
-    <!-- REGISTRE DES ENTREPRISES -->
-
-    <section class="registry">
-
-        <h1 class="registry-title">🏢 ENTREPRISES</h1>
-
-        <p class="registry-subtitle">
-            REGISTRE OFFICIEL DES ÉTABLISSEMENTS D'ECTASIA
-        </p>
-
-        <input
-            type="text"
-            id="search"
-            class="search"
-            placeholder="⌕  Recherche via le nom de l'entreprise..."
-        >
-
-        <div class="grid" id="businesses">
-
-            <div class="card">
-                <h2>Gouvernement</h2>
-                <p class="category">INSTITUTION PUBLIQUE</p>
-                <p class="status taken">DÉJÀ REPRIS</p>
-            </div>
-
-            <div class="card">
-                <h2>Auto Exotic</h2>
-                <p class="category">CONCESSION AUTOMOBILE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Bahamas</h2>
-                <p class="category">ÉTABLISSEMENT DE NUIT</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Blaine County Sheriff's Office</h2>
-                <p class="category">FORCES DE L'ORDRE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>BurgerShot</h2>
-                <p class="category">RESTAURATION</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Dynasty 8</h2>
-                <p class="category">IMMOBILIER</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Jet Charter</h2>
-                <p class="category">TRANSPORT AÉRIEN</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>LTD Groove Street</h2>
-                <p class="category">SUPERMARCHÉ</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>LTD Little Seoul</h2>
-                <p class="category">SUPERMARCHÉ</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>LTD Paleto Bay</h2>
-                <p class="category">SUPERMARCHÉ</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Los Santos Customs</h2>
-                <p class="category">MÉCANIQUE AUTOMOBILE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Los Santos Medical Services</h2>
-                <p class="category">SERVICES MÉDICAUX</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Los Santos Police Department</h2>
-                <p class="category">FORCES DE L'ORDRE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Motorcycle Club</h2>
-                <p class="category">CLUB MOTOCYCLISTE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-    
-            <div class="card">
-                <h2>Pearls</h2>
-                <p class="category">RESTAURATION</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Premium Deluxe Motors</h2>
-                <p class="category">CONCESSION AUTOMOBILE</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Unicorn</h2>
-                <p class="category">ÉTABLISSEMENT DE NUIT</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Weazel News</h2>
-                <p class="category">MÉDIAS & JOURNALISME</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>Yacht Club</h2>
-                <p class="category">LOISIRS & NAUTISME</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-            <div class="card">
-                <h2>24/7 Forum Drive</h2>
-                <p class="category">SUPERMARCHÉ</p>
-                <p class="status available">À REPRENDRE</p>
-            </div>
-
-        </div>
-
-        <p class="no-result" id="noResult">
-            Aucune entreprise ne correspond à votre recherche.
-        </p>
-
-    </section>
-
-    <div class="footer">
-        ECTASIA ROLEPLAY — REGISTRE ÉCONOMIQUE OFFICIEL
-    </div>
-
-</div>
-
+<header>
+  <div class="brand">ECTASIA</div>
+  <div class="status">EN LIGNE</div>
+</header>
+<main>
+  <h1>🏢 Entreprises</h1>
+  <div class="rule"></div>
+  <input class="search" id="search" type="search" placeholder="⌕ Recherche via le nom de l'entreprise">
+  <section class="grid" id="grid">
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/SxTC03Nz/24hhh.png" alt="Image 24/7 Forum Drive" loading="lazy"><h2>24/7 Forum Drive</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/1tYDS63c/auto-exotic.png" alt="Image Auto Exotic" loading="lazy"><h2>Auto Exotic</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/59TrJKjV/bhamas.png" alt="Image Bahamas" loading="lazy"><h2>Bahamas</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/HLYZzfvy/sherriff.png" alt="Image Blaine County Sheriff's Office" loading="lazy"><h2>Blaine County Sheriff's Office</h2><small>Service public</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/FzLD1mzq/burger-shot.png" alt="Image Burgershot" loading="lazy"><h2>Burgershot</h2><small>Restauration</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/pXKsH2gm/dystynaty.png" alt="Image Dynasty 8" loading="lazy"><h2>Dynasty 8</h2><small>Immobilier</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/wjH0xCpZ/jet-charter.png" alt="Image Jet Charter" loading="lazy"><h2>Jet Charter</h2><small>Transport aérien</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/JhzxZjtk/ltd-grove.png" alt="Image LTD Groove Street" loading="lazy"><h2>LTD Groove Street</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/7LtVVbTt/ltd-little-seoul.png" alt="Image LTD Little Seoul" loading="lazy"><h2>LTD Little Seoul</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/xCkPFYvv/ltd-paleto.png" alt="Image LTD Paleto Bay" loading="lazy"><h2>LTD Paleto Bay</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/2yh7rwXp/ls-custom.png" alt="Image Los Santos Customs" loading="lazy"><h2>Los Santos Customs</h2><small>Garage & mécanique</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/QxZqS2Hd/lsmc.png" alt="Image Los Santos Medical Services" loading="lazy"><h2>Los Santos Medical Services</h2><small>Service médical</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/BnqBf259/moto-concesse.png" alt="Image Motorcycle Club" loading="lazy"><h2>Motorcycle Club</h2><small>Club motard</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><h2>Paleto Bay Medical Services</h2><small>Service médical</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><h2>Paleto Customs</h2><small>Garage & mécanique</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/htpbDhM0/pearls.png" alt="Image Pearls" loading="lazy"><h2>Pearls</h2><small>Restaurant</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/0jYDLNb5/concesse.png" alt="Image Premium Deluxe Motors" loading="lazy"><h2>Premium Deluxe Motors</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/qMr82256/unicorn.png" alt="Image Unicorn" loading="lazy"><h2>Unicorn</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/rF95jzB5/waezle.png" alt="Image Weazel News" loading="lazy"><h2>Weazel News</h2><small>Média & information</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/fRTmrDZ4/yatch.png" alt="Image Yacht Club" loading="lazy"><h2>Yacht Club</h2><small>Loisirs & nautisme</small><span class="status-tag">À REPRENDRE</span></div></article>
+    <article class="card"><div><img class="cover" src="https://i.postimg.cc/wB1J927Z/c272ea6a-d8d4-4e2c-95c0-8b05ae01361c.png" alt="Image Gouvernement" loading="lazy"><h2>Gouvernement</h2><small>Institution officielle</small><span class="status-tag taken">DÉJÀ REPRIS</span></div></article>
+  </section>
+  <div class="empty" id="empty">Aucune entreprise trouvée.</div>
+</main>
+<footer>ECTASIA • PORTAIL DES ENTREPRISES</footer>
 <script>
-const search = document.getElementById("search");
-const cards = document.querySelectorAll(".card");
-const noResult = document.getElementById("noResult");
-
-search.addEventListener("input", function() {
-    const value = this.value.toLowerCase().trim();
-    let visible = 0;
-
-    cards.forEach(card => {
-        const name = card.innerText.toLowerCase();
-
-        if (name.includes(value)) {
-            card.style.display = "flex";
-            visible++;
-        } else {
-            card.style.display = "none";
-        }
-    });
-
-    noResult.style.display = visible === 0 ? "block" : "none";
-});
+const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+input.addEventListener('input',()=>{let n=0;const q=input.value.toLowerCase();cards.forEach(c=>{const show=c.innerText.toLowerCase().includes(q);c.style.display=show?'flex':'none';if(show)n++});empty.style.display=n?'none':'block'});
 </script>
-
 </body>
 </html>

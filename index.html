@@ -4,71 +4,247 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ectasia — Entreprises</title>
+
 <style>
 :root{--red:#0757b8;--red2:#1684ff;--dark:#06101e;--panel:#0b1c33;--text:#f0f6ff;--muted:#aebfd8}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 20%,rgba(18,92,205,.48),transparent 55%),linear-gradient(135deg,#071d3b,#050b16 70%);min-height:100vh}
-header{height:76px;background:linear-gradient(90deg,#07346f,#0757b8 55%,#06254f);display:flex;align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid #328dff;position:sticky;top:0;z-index:5;box-shadow:0 8px 24px #0006}
-.brand{font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}.brand span{color:#b9d9ff}
+
+body{
+margin:0;
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+background:radial-gradient(ellipse at 50% 20%,rgba(18,92,205,.48),transparent 55%),linear-gradient(135deg,#071d3b,#050b16 70%);
+min-height:100vh
+}
+
+header{
+height:76px;
+background:linear-gradient(90deg,#07346f,#0757b8 55%,#06254f);
+display:flex;
+align-items:center;
+gap:24px;
+padding:0 28px;
+border-bottom:1px solid #328dff;
+position:sticky;
+top:0;
+z-index:5;
+box-shadow:0 8px 24px #0006
+}
+
+.brand{font-size:27px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.brand span{color:#b9d9ff}
 .status{font-size:11px;color:#dcecff;border-left:1px solid #ffffff55;padding-left:14px;white-space:nowrap}
+
 nav{margin-left:auto;display:flex;gap:22px;align-items:center;white-space:nowrap;overflow-x:auto}
 nav a{font-size:13px;font-weight:bold;color:#f8e9ed;text-decoration:none;text-transform:uppercase}
 nav a.active,nav a:hover{color:white;text-decoration:underline;text-decoration-color:#ff8c9f;text-underline-offset:6px}
+
 main{max-width:1260px;margin:0 auto;padding:34px 28px 60px}
 h1{text-align:center;font-size:30px;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 12px}
 .rule{width:340px;max-width:80%;height:3px;background:linear-gradient(90deg,transparent,#398dff,transparent);margin:0 auto 22px}
-.search{display:block;width:min(480px,100%);margin:0 auto 30px;background:#0b2342;border:1px solid #1b5ca3;border-radius:8px;color:white;padding:13px 16px;font-size:14px;outline:none}
+
+.search{
+display:block;
+width:min(480px,100%);
+margin:0 auto 30px;
+background:#0b2342;
+border:1px solid #1b5ca3;
+border-radius:8px;
+color:white;
+padding:13px 16px;
+font-size:14px;
+outline:none
+}
+
 .search:focus{border-color:#80baff;box-shadow:0 0 0 3px #1684ff2b}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{position:relative;overflow:hidden;border:1px solid #174e91;border-radius:7px;min-height:190px;background:linear-gradient(135deg,#174e91,#07162a);box-shadow:0 9px 20px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06101e22 5%,#06101eaa 75%,#06101eee);opacity:1;z-index:1}.card .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.card>div{position:relative;z-index:2}
-.card:hover{transform:translateY(-4px);border-color:#72b6ff;box-shadow:0 14px 28px #000a}
-.card h2{position:relative;margin:0;font-size:clamp(17px,2vw,25px);font-weight:900;letter-spacing:1px;text-transform:uppercase;text-shadow:0 3px 8px #000;line-height:1.2}
-.card small{display:block;position:relative;margin-top:10px;color:#d4e8ff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
-.card .mark{position:absolute;right:13px;bottom:8px;font-size:28px;font-weight:900;color:#fff9;transform:skew(-12deg)}
-.status-tag{display:block;position:relative;margin-top:14px;font-size:12px;font-weight:900;letter-spacing:1px;color:#39e879;text-shadow:0 0 8px #19b94c55;text-transform:uppercase}.status-tag.taken{color:#ff4058;text-shadow:0 0 8px #ff183855}
+
+/* CARTES ENTREPRISES */
+.card{
+position:relative;
+overflow:hidden;
+border:1px solid #174e91;
+border-radius:7px;
+min-height:190px;
+background:linear-gradient(135deg,#174e91,#07162a);
+box-shadow:0 9px 20px #0008;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:22px;
+transition:transform .18s,border-color .18s,box-shadow .18s
+}
+
+/* IMAGE EN PLEIN ÉCRAN DANS LA CARTE */
+.card .cover{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+display:block
+}
+
+/* VOILE SOMBRE POUR GARDER LE TEXTE LISIBLE */
+.card:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,#06101e22 5%,#06101eaa 75%,#06101eee);
+opacity:1;
+z-index:1
+}
+
+/* TEXTE AU-DESSUS DE L'IMAGE */
+.card>div{
+position:relative;
+z-index:2
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:#72b6ff;
+box-shadow:0 14px 28px #000a
+}
+
+.card h2{
+position:relative;
+margin:0;
+font-size:clamp(17px,2vw,25px);
+font-weight:900;
+letter-spacing:1px;
+text-transform:uppercase;
+text-shadow:0 3px 8px #000;
+line-height:1.2
+}
+
+.card small{
+display:block;
+position:relative;
+margin-top:10px;
+color:#d4e8ff;
+font-size:11px;
+letter-spacing:1.5px;
+text-transform:uppercase
+}
+
+.card .mark{
+position:absolute;
+right:13px;
+bottom:8px;
+font-size:28px;
+font-weight:900;
+color:#fff9;
+transform:skew(-12deg)
+}
+
+.status-tag{
+display:block;
+position:relative;
+margin-top:14px;
+font-size:12px;
+font-weight:900;
+letter-spacing:1px;
+color:#39e879;
+text-shadow:0 0 8px #19b94c55;
+text-transform:uppercase
+}
+
+.status-tag.taken{color:#ff4058;text-shadow:0 0 8px #ff183855}
 .empty{display:none;text-align:center;color:var(--muted);padding:30px}
 footer{text-align:center;color:#829ab8;font-size:11px;padding:22px;border-top:1px solid #ffffff12}
-@media(max-width:850px){header{height:auto;min-height:70px;flex-wrap:wrap;padding:16px}nav{width:100%;margin:0;gap:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){main{padding:26px 15px}.grid{grid-template-columns:1fr;gap:15px}.card{min-height:135px}.brand{font-size:22px}}
+
+@media(max-width:850px){
+header{height:auto;min-height:70px;flex-wrap:wrap;padding:16px}
+nav{width:100%;margin:0;gap:16px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:560px){
+main{padding:26px 15px}
+.grid{grid-template-columns:1fr;gap:15px}
+.card{min-height:135px}
+.brand{font-size:22px}
+}
 </style>
 </head>
+
 <body>
 <header>
-  <div class="brand">ECTASIA</div>
-  <div class="status">EN LIGNE</div>
+<div class="brand">ECTASIA</div>
+<div class="status">EN LIGNE</div>
 </header>
+
 <main>
-  <h1>🏢 Entreprises</h1>
-  <div class="rule"></div>
-  <input class="search" id="search" type="search" placeholder="⌕ Recherche via le nom de l'entreprise">
-  <section class="grid" id="grid">
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/SxTC03Nz/24hhh.png" alt="Image 24/7 Forum Drive" loading="lazy"><h2>24/7 Forum Drive</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/1tYDS63c/auto-exotic.png" alt="Image Auto Exotic" loading="lazy"><h2>Auto Exotic</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/59TrJKjV/bhamas.png" alt="Image Bahamas" loading="lazy"><h2>Bahamas</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/HLYZzfvy/sherriff.png" alt="Image Blaine County Sheriff's Office" loading="lazy"><h2>Blaine County Sheriff's Office</h2><small>Service public</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/FzLD1mzq/burger-shot.png" alt="Image Burgershot" loading="lazy"><h2>Burgershot</h2><small>Restauration</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/pXKsH2gm/dystynaty.png" alt="Image Dynasty 8" loading="lazy"><h2>Dynasty 8</h2><small>Immobilier</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/wjH0xCpZ/jet-charter.png" alt="Image Jet Charter" loading="lazy"><h2>Jet Charter</h2><small>Transport aérien</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/JhzxZjtk/ltd-grove.png" alt="Image LTD Groove Street" loading="lazy"><h2>LTD Groove Street</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/7LtVVbTt/ltd-little-seoul.png" alt="Image LTD Little Seoul" loading="lazy"><h2>LTD Little Seoul</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/xCkPFYvv/ltd-paleto.png" alt="Image LTD Paleto Bay" loading="lazy"><h2>LTD Paleto Bay</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/2yh7rwXp/ls-custom.png" alt="Image Los Santos Customs" loading="lazy"><h2>Los Santos Customs</h2><small>Garage & mécanique</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/QxZqS2Hd/lsmc.png" alt="Image Los Santos Medical Services" loading="lazy"><h2>Los Santos Medical Services</h2><small>Service médical</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/BnqBf259/moto-concesse.png" alt="Image Motorcycle Club" loading="lazy"><h2>Motorcycle Club</h2><small>Club motard</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/htpbDhM0/pearls.png" alt="Image Pearls" loading="lazy"><h2>Pearls</h2><small>Restaurant</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/0jYDLNb5/concesse.png" alt="Image Premium Deluxe Motors" loading="lazy"><h2>Premium Deluxe Motors</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/qMr82256/unicorn.png" alt="Image Unicorn" loading="lazy"><h2>Unicorn</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/rF95jzB5/waezle.png" alt="Image Weazel News" loading="lazy"><h2>Weazel News</h2><small>Média & information</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/fRTmrDZ4/yatch.png" alt="Image Yacht Club" loading="lazy"><h2>Yacht Club</h2><small>Loisirs & nautisme</small><span class="status-tag">À REPRENDRE</span></div></article>
-    <article class="card"><div><img class="cover" src="https://i.postimg.cc/wB1J927Z/c272ea6a-d8d4-4e2c-95c0-8b05ae01361c.png" alt="Image Gouvernement" loading="lazy"><h2>Gouvernement</h2><small>Institution officielle</small><span class="status-tag taken">DÉJÀ REPRIS</span></div></article>
-  </section>
-  <div class="empty" id="empty">Aucune entreprise trouvée.</div>
+<h1>🏢 Entreprises</h1>
+<div class="rule"></div>
+
+<input class="search" id="search" type="search" placeholder="⌕ Recherche via le nom de l'entreprise">
+
+<section class="grid" id="grid">
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/SxTC03Nz/24hhh.png" alt="24/7 Forum Drive"><div><h2>24/7 Forum Drive</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/1tYDS63c/auto-exotic.png" alt="Auto Exotic"><div><h2>Auto Exotic</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/59TrJKjV/bhamas.png" alt="Bahamas"><div><h2>Bahamas</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/HLYZzfvy/sherriff.png" alt="Blaine County Sheriff's Office"><div><h2>Blaine County Sheriff's Office</h2><small>Service public</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/FzLD1mzq/burger-shot.png" alt="Burgershot"><div><h2>Burgershot</h2><small>Restauration</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/pXKsH2gm/dystynaty.png" alt="Dynasty 8"><div><h2>Dynasty 8</h2><small>Immobilier</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/wjH0xCpZ/jet-charter.png" alt="Jet Charter"><div><h2>Jet Charter</h2><small>Transport aérien</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/JhzxZjtk/ltd-grove.png" alt="LTD Groove Street"><div><h2>LTD Groove Street</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/7LtVVbTt/ltd-little-seoul.png" alt="LTD Little Seoul"><div><h2>LTD Little Seoul</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/xCkPFYvv/ltd-paleto.png" alt="LTD Paleto Bay"><div><h2>LTD Paleto Bay</h2><small>Commerce</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/2yh7rwXp/ls-custom.png" alt="Los Santos Customs"><div><h2>Los Santos Customs</h2><small>Garage & mécanique</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/QxZqS2Hd/lsmc.png" alt="Los Santos Medical Services"><div><h2>Los Santos Medical Services</h2><small>Service médical</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/c47BzFnh/lspd.png" alt="Los Santos Police Department"><div><h2>Los Santos Police Department</h2><small>Police</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/BnqBf259/moto-concesse.png" alt="Motorcycle Club"><div><h2>Motorcycle Club</h2><small>Club motard</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/htpbDhM0/pearls.png" alt="Pearls"><div><h2>Pearls</h2><small>Restaurant</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/0jYDLNb5/concesse.png" alt="Premium Deluxe Motors"><div><h2>Premium Deluxe Motors</h2><small>Concession automobile</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/qMr82256/unicorn.png" alt="Unicorn"><div><h2>Unicorn</h2><small>Établissement de nuit</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/rF95jzB5/waezle.png" alt="Weazel News"><div><h2>Weazel News</h2><small>Média & information</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/fRTmrDZ4/yatch.png" alt="Yacht Club"><div><h2>Yacht Club</h2><small>Loisirs & nautisme</small><span class="status-tag">À REPRENDRE</span></div></article>
+
+<article class="card"><img class="cover" src="https://i.postimg.cc/wB1J927Z/c272ea6a-d8d4-4e2c-95c0-8b05ae01361c.png" alt="Gouvernement"><div><h2>Gouvernement</h2><small>Institution officielle</small><span class="status-tag taken">DÉJÀ REPRIS</span></div></article>
+
+</section>
+
+<div class="empty" id="empty">Aucune entreprise trouvée.</div>
 </main>
+
 <footer>ECTASIA • PORTAIL DES ENTREPRISES</footer>
+
 <script>
 const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
-input.addEventListener('input',()=>{let n=0;const q=input.value.toLowerCase();cards.forEach(c=>{const show=c.innerText.toLowerCase().includes(q);c.style.display=show?'flex':'none';if(show)n++});empty.style.display=n?'none':'block'});
+input.addEventListener('input',()=>{
+let n=0;
+const q=input.value.toLowerCase();
+cards.forEach(c=>{
+const show=c.innerText.toLowerCase().includes(q);
+c.style.display=show?'flex':'none';
+if(show)n++
+});
+empty.style.display=n?'none':'block'
+});
 </script>
+
 </body>
 </html>
